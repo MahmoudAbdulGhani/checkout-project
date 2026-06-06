@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout Gateway</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Theme sync block to prevent dark/light flash during DOM initialization -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+
+    <div class="checkout-wrapper">
+        
+        <!-- Order panel: Left side on desktop, stacked on top for mobile/tablet -->
+        <aside class="summary-sidebar">
+            <div class="sidebar-sticky">
+                
+                <div class="sidebar-header-wrapper">
+                    <h3 class="sidebar-heading">Purchase Overview</h3>
+                    <!-- MOBILE/TABLET TOGGLE: Hidden on desktop via CSS media queries -->
+                    <button class="theme-toggle toggle-mobile" aria-label="Toggle Theme">
+                        <i data-lucide="moon" class="theme-toggle-icon"></i>
+                    </button>
+                </div>
+
+                <div class="checkout-product-card">
+                    <div class="item-img-placeholder">
+                        <i data-lucide="headphones"></i>
+                    </div>
+                    <div class="item-meta">
+                        <h4>Acoustic Pro Wireless</h4>
+                        <p>Studio Audio Edition</p>
+                        <span class="qty">Qty: 1</span>
+                    </div>
+                    <span class="price">$99.00</span>
+                </div>
+
+                <div class="pricing-table">
+                    <div class="pricing-line">
+                        <span>Subtotal</span>
+                        <span>$99.00</span>
+                    </div>
+                    <div class="pricing-line">
+                        <span>Priority Dispatch</span>
+                        <span>$10.00</span>
+                    </div>
+                    <div class="pricing-line active-perk">
+                        <span>Fraud Protection Coverage</span>
+                        <span class="badge">Free</span>
+                    </div>
+                    <hr class="pricing-dash">
+                    <div class="pricing-line total-line">
+                        <div class="total-text">
+                            <span>Amount Due</span>
+                            <small>All regional duties included</small>
+                        </div>
+                        <span class="grand-total-val">$109.00</span>
+                    </div>
+                </div>
+
+                <div class="trust-footer">
+                    <i data-lucide="shield-check"></i>
+                    <span>Verified PCI-DSS Core Security Compliant</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Dynamic multi-step form viewport -->
+        <main class="form-panel">
+            
+            <div class="panel-header">
+                <div class="brand-row">
+                    <span class="secure-badge"><i data-lucide="lock"></i> Bank-Grade End-To-End Encryption</span>
+                </div>
+                <div class="step-tracker-container">
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressBar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 1: Order Manifest Review -->
+            <section class="step active" id="step1">
+                <div class="step-intro-wrapper">
+                    <div class="step-intro">
+                        <h2>Review your order</h2>
+                        <p>Confirm your itemized manifest records listed above before initializing secure lines.</p>
+                    </div>
+                    <!-- DESKTOP TOGGLE: Flexed to the right of H2 layout. Hidden on mobile/tablet screens -->
+                    <button class="theme-toggle toggle-desktop" aria-label="Toggle Theme">
+                        <i data-lucide="moon" class="theme-toggle-icon"></i>
+                    </button>
+                </div>
+                <button class="btn next-btn primary-action">
+                    <span>Proceed to Information</span>
+                    <i data-lucide="arrow-right"></i>
+                </button>
+            </section>
+
+            <!-- STEP 2: Account Information -->
+            <section class="step" id="step2">
+                <div class="step-intro">
+                    <h2>Customer Details</h2>
+                    <p>Provide verified tracking parameters for structural order routing updates.</p>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="fullName">Full Name</label>
+                        <div class="input-container">
+                            <i data-lucide="user" class="field-icon"></i>
+                            <input type="text" id="fullName" placeholder="Sarah Jenkins">
+                        </div>
+                        <small class="error" id="fullNameError"></small>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="email">Email Address</label>
+                        <div class="input-container">
+                            <i data-lucide="mail" class="field-icon"></i>
+                            <input type="email" id="email" placeholder="sarah@domain.com">
+                        </div>
+                        <small class="error" id="emailError"></small>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="phone">Phone Number</label>
+                        <div class="input-container">
+                            <i data-lucide="phone" class="field-icon"></i>
+                            <input type="tel" id="phone" placeholder="+961 70 123 456">
+                        </div>
+                        <small class="error" id="phoneError"></small>
+                    </div>
+                </div>
+
+                <div class="action-footer">
+                    <button class="btn back-btn"><i data-lucide="chevron-left"></i> Back</button>
+                    <button class="btn next-btn primary-action">Continue to Shipping <i data-lucide="arrow-right"></i></button>
+                </div>
+            </section>
+
+            <!-- STEP 3: Transit Mapping Details -->
+            <section class="step" id="step3">
+                <div class="step-intro">
+                    <h2>Shipping Address</h2>
+                    <p>Specify the destination physical point for postal item transit distribution.</p>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group half-width">
+                        <label for="country">Country</label>
+                        <div class="input-container">
+                            <i data-lucide="globe" class="field-icon"></i>
+                            <input type="text" id="country" placeholder="United States">
+                        </div>
+                        <small class="error" id="countryError"></small>
+                    </div>
+
+                    <div class="form-group half-width">
+                        <label for="city">City</label>
+                        <div class="input-container">
+                            <i data-lucide="map-pin" class="field-icon"></i>
+                            <input type="text" id="city" placeholder="Los Angeles">
+                        </div>
+                        <small class="error" id="cityError"></small>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="street">Street Address</label>
+                        <div class="input-container">
+                            <i data-lucide="navigation" class="field-icon"></i>
+                            <input type="text" id="street" placeholder="742 Evergreen Terrace">
+                        </div>
+                        <small class="error" id="streetError"></small>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="postal">Postal / ZIP Code</label>
+                        <div class="input-container">
+                            <i data-lucide="binary" class="field-icon"></i>
+                            <input type="text" id="postal" placeholder="90001">
+                        </div>
+                        <small class="error" id="postalError"></small>
+                    </div>
+                </div>
+
+                <div class="action-footer">
+                    <button class="btn back-btn"><i data-lucide="chevron-left"></i> Back</button>
+                    <button class="btn next-btn primary-action">Continue to Payment <i data-lucide="arrow-right"></i></button>
+                </div>
+            </section>
+
+            <!-- STEP 4: Tokenization Elements -->
+            <section class="step" id="step4">
+                <div class="step-intro">
+                    <h2>Payment Options</h2>
+                    <p>All structural credit transactions are fully audited and tokenized instantly.</p>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="cardName">Cardholder Name</label>
+                        <div class="input-container">
+                            <i data-lucide="contact-2" class="field-icon"></i>
+                            <input type="text" id="cardName" placeholder="Sarah Jenkins">
+                        </div>
+                        <small class="error" id="cardNameError"></small>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="cardNumber">Card Number</label>
+                        <div class="input-container">
+                            <i data-lucide="credit-card" class="field-icon"></i>
+                            <input type="text" id="cardNumber" maxlength="19" placeholder="4242 4242 4242 4242">
+                        </div>
+                        <small class="error" id="cardNumberError"></small>
+                    </div>
+
+                    <div class="form-group half-width">
+                        <label for="expiry">Expiry Date</label>
+                        <div class="input-container">
+                            <i data-lucide="calendar" class="field-icon"></i>
+                            <input type="text" id="expiry" maxlength="5" placeholder="MM/YY">
+                        </div>
+                        <small class="error" id="expiryError"></small>
+                    </div>
+
+                    <div class="form-group half-width">
+                        <label for="cvv">CVV Code</label>
+                        <div class="input-container">
+                            <i data-lucide="lock" class="field-icon"></i>
+                            <input type="password" id="cvv" maxlength="3" placeholder="•••">
+                        </div>
+                        <small class="error" id="cvvError"></small>
+                    </div>
+                </div>
+
+                <div class="action-footer">
+                    <button class="btn back-btn"><i data-lucide="chevron-left"></i> Back</button>
+                    <button class="btn next-btn primary-action">Review Details <i data-lucide="arrow-right"></i></button>
+                </div>
+            </section>
+
+            <!-- STEP 5: Final Check Summary -->
+            <section class="step" id="step5">
+                <div class="step-intro">
+                    <h2>Final Validation</h2>
+                    <p>Confirm informational records completely before final ledger capture operations.</p>
+                </div>
+
+                <!-- AppJS dynamically injects input values here before processing -->
+                <div class="review-box" id="reviewBox"></div>
+
+                <div class="action-footer">
+                    <button class="btn back-btn"><i data-lucide="chevron-left"></i> Back</button>
+                    <button class="btn primary-action" id="payBtn">
+                        <span>Authorize Purchase ($109.00)</span>
+                        <i data-lucide="check"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Processing Fallback State Layouts -->
+            <section class="step" id="loadingStep">
+                <div class="status-panel">
+                    <div class="loader-ring"></div>
+                    <h3>Authorizing funds...</h3>
+                    <p>Running multi-node validation matrix parameters. Do not refresh current state.</p>
+                </div>
+            </section>
+
+            <section class="step" id="successStep">
+                <div class="status-panel status-success">
+                    <div class="icon-glow"><i data-lucide="check-circle"></i></div>
+                    <h3>Invoice Settled</h3>
+                    <p>Transaction completely authorized. Check your email inbox for package routing coordinates.</p>
+                </div>
+            </section>
+
+            <section class="step" id="failureStep">
+                <div class="status-panel status-failure">
+                    <div class="icon-glow"><i data-lucide="x-circle"></i></div>
+                    <h3>Gateway Rejected</h3>
+                    <p>The card processing execution engine reported insufficient liquidity limits.</p>
+                    <button class="btn retry-btn" onclick="location.reload()"><i data-lucide="refresh-cw"></i> Retry Payment Flow</button>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/app.js"></script>
+    <!-- Lucide asset hydration parser runtime call -->
+    <script>lucide.createIcons();</script>
+</body>
+</html>
