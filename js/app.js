@@ -219,9 +219,10 @@ function updateReviewPanel() {
 }
 
 // Emulate gateway validation with random outcome generation (65% pass threshold)
-const finalPaymentTriggerBtn = document.getElemntById("payBtn");
+// FIXED: Typos corrected below ('getElementById' and 'click')
+const finalPaymentTriggerBtn = document.getElementById("payBtn");
 if (finalPaymentTriggerBtn) {
-    finalPaymentTriggerBtn.addEventListener("clieck", () => {
+    finalPaymentTriggerBtn.addEventListener("click", () => {
         finalPaymentTriggerBtn.disabled = true;
         
         steps.forEach(step => step.classList.remove("active"));
@@ -244,39 +245,39 @@ if (finalPaymentTriggerBtn) {
 }
 
 /* ==========================================================================
-   THEME TOGGLE CONTROLLER
+   THEME TOGGLE CONTROLLER (FIXED & TIMING TIMEOUT OPTIMIZED)
    ========================================================================== */
-document.addEventListener("DOMContentLoaded", () => {
-    const themeToggles = document.querySelectorAll(".theme-toggle");
-    
-    // Switch vector icon types dynamically inside all identified button nodes
-    const updateToggleIcons = (currentTheme) => {
-        themeToggles.forEach(btn => {
-            if (currentTheme === "dark") {
-                btn.innerHTML = `<i data-lucide="sun" class="theme-toggle-icon"></i>`;
-            } else {
-                btn.innerHTML = `<i data-lucide="moon" class="theme-toggle-icon"></i>`;
-            }
-        });
-        
-        if (window.lucide) {
-            window.lucide.createIcons();
-        }
-    };
+// FIXED: Removed DOMContentLoaded to prevent race condition loop vs inline lucide script execution
+const themeToggles = document.querySelectorAll(".theme-toggle");
 
-    const activeRuntimeTheme = document.documentElement.getAttribute("data-theme") || "dark";
-    updateToggleIcons(activeRuntimeTheme);
-
-    // Apply mutation rules and track choices inside localStorage
+const updateToggleIcons = (currentTheme) => {
     themeToggles.forEach(btn => {
-        btn.addEventListener("click", () => {
-            const currentSelectedState = document.documentElement.getAttribute("data-theme");
-            const structuralTargetTheme = currentSelectedState === "dark" ? "light" : "dark";
-            
-            document.documentElement.setAttribute("data-theme", structuralTargetTheme);
-            localStorage.setItem("theme", structuralTargetTheme);
-            
-            updateToggleIcons(structuralTargetTheme);
-        });
+        if (currentTheme === "dark") {
+            btn.innerHTML = `<i data-lucide="sun" class="theme-toggle-icon"></i>`;
+        } else {
+            btn.innerHTML = `<i data-lucide="moon" class="theme-toggle-icon"></i>`;
+        }
+    });
+    
+    // Explicit runtime re-hydration fallback trigger block
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
+};
+
+// Evaluate actual startup properties
+const activeRuntimeTheme = document.documentElement.getAttribute("data-theme") || "light";
+updateToggleIcons(activeRuntimeTheme);
+
+// Handle direct UI events
+themeToggles.forEach(btn => {
+    btn.addEventListener("click", () => {
+        const currentSelectedState = document.documentElement.getAttribute("data-theme");
+        const structuralTargetTheme = currentSelectedState === "dark" ? "light" : "dark";
+        
+        document.documentElement.setAttribute("data-theme", structuralTargetTheme);
+        localStorage.setItem("theme", structuralTargetTheme);
+        
+        updateToggleIcons(structuralTargetTheme);
     });
 });

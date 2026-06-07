@@ -1,5 +1,3 @@
-
-
 /* ==========================================================================
    PRODUCTION THEME DESIGN TOKENS
    ========================================================================== */
@@ -213,7 +211,7 @@ body {
 
 /* Grid Field Engine Layout */
 .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-.form-group { display: flex; flex-direction: column; }
+.form-grid > .form-group { display: flex; flex-direction: column; }
 .form-group.full-width { grid-column: span 2; }
 .form-group.half-width { grid-column: span 1; }
 
@@ -392,4 +390,3 @@ html[data-theme="dark"] .item-img-placeholder { background: rgba(255, 255, 255, 
         height: 40px;
     }
 }
-
