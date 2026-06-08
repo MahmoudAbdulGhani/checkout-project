@@ -77,8 +77,12 @@
         <main class="form-panel">
             
             <div class="panel-header">
-                <div class="brand-row">
+                <div class="brand-row" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
                     <span class="secure-badge"><i data-lucide="lock"></i> Bank-Grade End-To-End Encryption</span>
+                    
+                    <button class="theme-toggle toggle-desktop" aria-label="Toggle Theme">
+                        <i data-lucide="moon" class="theme-toggle-icon"></i>
+                    </button>
                 </div>
                 <div class="step-tracker-container">
                     <div class="progress-track">
@@ -93,9 +97,6 @@
                         <h2>Review your order</h2>
                         <p>Confirm your itemized manifest records listed above before initializing secure lines.</p>
                     </div>
-                    <button class="theme-toggle toggle-desktop" aria-label="Toggle Theme">
-                        <i data-lucide="moon" class="theme-toggle-icon"></i>
-                    </button>
                 </div>
                 <button class="btn next-btn primary-action">
                     <span>Proceed to Information</span>
