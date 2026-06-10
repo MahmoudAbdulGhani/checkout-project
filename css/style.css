@@ -141,14 +141,8 @@ body {
     transform: translateY(0);
 }
 
-/* Toggle placement alternates depending on viewport scale */
-.toggle-mobile {
-    display: none;
-}
-
-.toggle-desktop {
-    display: flex;
-}
+.toggle-mobile { display: none; }
+.toggle-desktop { display: flex; }
 
 .step-intro-wrapper {
     display: flex;
@@ -162,7 +156,6 @@ body {
     margin-bottom: 0;
 }
 
-/* Form Interactivity Viewport */
 .form-panel {
     background-color: var(--bg-panel);
     padding: 60px 12%;
@@ -194,9 +187,9 @@ body {
 /* Multi-step progress tracker */
 .step-tracker-container { margin-top: 24px; }
 .progress-track { height: 4px; background: var(--track-bg); border-radius: 99px; overflow: hidden; transition: background var(--speed) var(--ease); }
-.progress-fill { height: 100%; width: 16.66%; background: linear-gradient(90deg, var(--primary) 0%, #818cf8 100%); box-shadow: 0 0 14px var(--primary-glow); border-radius: 99px; transition: width var(--speed) var(--ease); }
+.progress-fill { height: 100%; width: 25%; background: linear-gradient(90deg, var(--primary) 0%, #818cf8 100%); box-shadow: 0 0 14px var(--primary-glow); border-radius: 99px; transition: width var(--speed) var(--ease); }
 
-/* Form Viewport Transition States */
+/* Form Transition States */
 .step { display: none; animation: stepEnter var(--speed) var(--ease) forwards; }
 .step.active { display: block; }
 
@@ -296,97 +289,32 @@ html[data-theme="dark"] .item-img-placeholder { background: rgba(255, 255, 255, 
    TABLET RESPONSIVE ENGINE
    ========================================================================== */
 @media (min-width: 641px) and (max-width: 1024px) {
-    .checkout-wrapper {
-        grid-template-columns: 1fr;
-    }
-    
-    .summary-sidebar {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-        padding: 40px 24px;
-    }
-    
-    .sidebar-sticky {
-        position: relative;
-        top: 0;
-        max-width: 100%;
-    }
-    
-    .form-panel {
-        padding: 48px 24px;
-    }
-
-    .toggle-desktop {
-        display: none;
-    }
-    .toggle-mobile {
-        display: flex;
-    }
-
-    .sidebar-header-wrapper {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 24px;
-    }
+    .checkout-wrapper { grid-template-columns: 1fr; }
+    .summary-sidebar { border-right: none; border-bottom: 1px solid var(--border); padding: 40px 24px; }
+    .sidebar-sticky { position: relative; top: 0; max-width: 100%; }
+    .form-panel { padding: 48px 24px; }
+    .toggle-desktop { display: none; }
+    .toggle-mobile { display: flex; }
+    .sidebar-header-wrapper { flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: 24px; }
 }
 
 /* ==========================================================================
    MOBILE SMARTPHONE RESPONSIVE ENGINE
    ========================================================================== */
 @media (max-width: 640px) {
-    .checkout-wrapper {
-        grid-template-columns: 1fr;
-    }
+    .checkout-wrapper { grid-template-columns: 1fr; }
+    .summary-sidebar { padding: 32px 16px; border-right: none; border-bottom: 1px solid var(--border); }
+    .sidebar-sticky { position: relative; top: 0; }
+    .form-panel { padding: 40px 16px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.half-width { grid-column: span 2; }
     
-    .summary-sidebar {
-        padding: 32px 16px;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-    }
-    
-    .sidebar-sticky {
-        position: relative;
-        top: 0;
-    }
-    
-    .form-panel {
-        padding: 40px 16px;
-    }
-    
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .form-group.half-width {
-        grid-column: span 2;
-    }
-    
-    .action-footer {
-        flex-direction: column-reverse;
-        gap: 12px;
-    }
-    
-    .btn {
-        width: 100%;
-    }
+    /* Optimized handling for clean layouts with single/multiple buttons */
+    .action-footer { display: flex; flex-direction: row; gap: 12px; }
+    .btn { width: auto; flex: 1; }
 
-    .toggle-desktop {
-        display: none;
-    }
-    .toggle-mobile {
-        display: flex;
-    }
-
-    .sidebar-header-wrapper {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 20px;
-    }
-
-    .theme-toggle {
-        width: 40px;
-        height: 40px;
-    }
+    .toggle-desktop { display: none; }
+    .toggle-mobile { display: flex; }
+    .sidebar-header-wrapper { flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .theme-toggle { width: 40px; height: 40px; }
 }

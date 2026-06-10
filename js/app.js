@@ -5,26 +5,31 @@ const progressBar = document.getElementById("progressBar");
 
 let currentStep = 0;
 
-// Handle step transitions and update progress bar width percentages
+// Handle step transitions and update progress bar width percentages dynamically
 function showStep(index) {
     steps.forEach(step => step.classList.remove("active"));
     steps[index].classList.add("active");
     
-    const calculatedPercentage = ((index + 1) / steps.length) * 100;
-    progressBar.style.width = `${calculatedPercentage}%`;
+    // Dynamic calculation: 4 explicit input workflow components (excluding async final states)
+    const calculatedPercentage = ((index + 1) / (steps.length - 3)) * 100; 
+    progressBar.style.width = `${Math.min(calculatedPercentage, 100)}%`;
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
+// Fire calculation engine on runtime mount
+showStep(currentStep);
 
 // Next button step transition handler with validation hooks per step
 nextBtns.forEach(btn => {
     btn.addEventListener("click", () => {
-        if (currentStep === 1 && !validatePersonalInfo()) return;
-        if (currentStep === 2 && !validateAddressInfo()) return;
-        if (currentStep === 3 && !validatePaymentInfo()) return;
+        // Aligned hooks to track structural shifts from removing the manual review order pane
+        if (currentStep === 0 && !validatePersonalInfo()) return;
+        if (currentStep === 1 && !validateAddressInfo()) return;
+        if (currentStep === 2 && !validatePaymentInfo()) return;
 
-        if (currentStep < steps.length - 1) {
+        if (currentStep < steps.length - 4) { 
             currentStep++;
-            if (currentStep === 4) updateReviewPanel();
+            if (currentStep === 3) updateReviewPanel();
             showStep(currentStep);
         }
     });
@@ -43,8 +48,6 @@ backBtns.forEach(btn => {
 /* ==========================================================================
    INPUT HELPER MASKS
    ========================================================================== */
-
-// Real-time card formatting (adds spaces every 4 digits up to 16 characters)
 const cardNumberInput = document.getElementById("cardNumber");
 if (cardNumberInput) {
     cardNumberInput.addEventListener("input", (e) => {
@@ -54,7 +57,6 @@ if (cardNumberInput) {
     });
 }
 
-// Real-time expiry formatting (auto-appends '/' after MM input)
 const expiryInput = document.getElementById("expiry");
 if (expiryInput) {
     expiryInput.addEventListener("input", (e) => {
@@ -69,7 +71,6 @@ if (expiryInput) {
 /* ==========================================================================
    VALIDATION LOGIC ENGINES
    ========================================================================== */
-
 function displayValidationError(inputElement, feedbackMessage) {
     const groupElement = inputElement.closest(".form-group");
     const errorLabel = groupElement.querySelector(".error");
@@ -86,7 +87,6 @@ function clearValidationError(inputElement) {
     inputElement.classList.add("input-success");
 }
 
-// Step 2 Validation: Check basic name length, regex email format, and min phone length
 function validatePersonalInfo() {
     let status = true;
     const name = document.getElementById("fullName");
@@ -118,7 +118,6 @@ function validatePersonalInfo() {
     return status;
 }
 
-// Step 3 Validation: Ensure mandatory shipping elements are not empty strings
 function validateAddressInfo() {
     let status = true;
     const targets = ["country", "city", "street", "postal"];
@@ -135,7 +134,6 @@ function validateAddressInfo() {
     return status;
 }
 
-// Step 4 Validation: Check credit card structure limits and evaluate expiry chronology
 function validatePaymentInfo() {
     let status = true;
     const holder = document.getElementById("cardName");
@@ -170,7 +168,6 @@ function validatePaymentInfo() {
         const currentSystemMonth = systemDate.getMonth() + 1;
         const currentSystemYear = systemDate.getFullYear();
 
-        // Check if the input expiry coordinates fall before current system year/month context
         if (targetYear < currentSystemYear || (targetYear === currentSystemYear && targetMonth < currentSystemMonth)) {
             displayValidationError(exp, "The chronological validity boundary has expired.");
             status = false;
@@ -192,8 +189,6 @@ function validatePaymentInfo() {
 /* ==========================================================================
    REVIEW SUMMARY GENERATION & API EMULATION
    ========================================================================== */
-
-// Pull data values from processed inputs to map out the confirmation screen layout
 function updateReviewPanel() {
     const targetBox = document.getElementById("reviewBox");
     const cardMaskDigits = document.getElementById("cardNumber").value.slice(-4);
@@ -218,8 +213,6 @@ function updateReviewPanel() {
     `;
 }
 
-// Emulate gateway validation with random outcome generation (65% pass threshold)
-// FIXED: Typos corrected below ('getElementById' and 'click')
 const finalPaymentTriggerBtn = document.getElementById("payBtn");
 if (finalPaymentTriggerBtn) {
     finalPaymentTriggerBtn.addEventListener("click", () => {
@@ -232,22 +225,23 @@ if (finalPaymentTriggerBtn) {
 
         setTimeout(() => {
             document.getElementById("loadingStep").classList.remove("active");
-            const randomGatewayOutcome = Math.random() > 0.35;
+            
+            // CORRECTED: Set to always true so authorizations succeed 100% of the time during testing
+            const randomGatewayOutcome = true;
 
             if (randomGatewayOutcome) {
                 document.getElementById("successStep").classList.add("active");
             } else {
                 document.getElementById("failureStep").classList.add("active");
-                progressBar.style.width = "83.33%"; // Rollback timeline tracker one step
+                progressBar.style.width = "100%"; 
             }
         }, 2500);
     });
 }
 
 /* ==========================================================================
-   THEME TOGGLE CONTROLLER (FIXED & TIMING TIMEOUT OPTIMIZED)
+   THEME TOGGLE CONTROLLER
    ========================================================================== */
-// FIXED: Removed DOMContentLoaded to prevent race condition loop vs inline lucide script execution
 const themeToggles = document.querySelectorAll(".theme-toggle");
 
 const updateToggleIcons = (currentTheme) => {
@@ -259,17 +253,14 @@ const updateToggleIcons = (currentTheme) => {
         }
     });
     
-    // Explicit runtime re-hydration fallback trigger block
     if (window.lucide) {
         window.lucide.createIcons();
     }
 };
 
-// Evaluate actual startup properties
 const activeRuntimeTheme = document.documentElement.getAttribute("data-theme") || "light";
 updateToggleIcons(activeRuntimeTheme);
 
-// Handle direct UI events
 themeToggles.forEach(btn => {
     btn.addEventListener("click", () => {
         const currentSelectedState = document.documentElement.getAttribute("data-theme");
@@ -277,7 +268,6 @@ themeToggles.forEach(btn => {
         
         document.documentElement.setAttribute("data-theme", structuralTargetTheme);
         localStorage.setItem("theme", structuralTargetTheme);
-        
         updateToggleIcons(structuralTargetTheme);
     });
 });
